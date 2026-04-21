@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface text-on-surface font-body antialiased selection:bg-primary/20 selection:text-primary;
+  }
+}
+
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-surface/70 backdrop-blur-xl border border-surface-container-highest/30 shadow-[0_8px_32px_-4px_rgba(25,28,27,0.04)];
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-tertiary-container;
+  }
+  .glass-nav { 
+    background: rgba(248, 250, 248, 0.7); 
+    backdrop-filter: blur(20px); 
+  }
+  .recipe-card-hover:hover img { 
+    transform: scale(1.05); 
+  }
+  .recipe-card-hover img { 
+    transition: transform 0.5s ease-out; 
+  }
+  .shadow-ambient { 
+    box-shadow: 0 10px 32px -4px rgba(25, 28, 27, 0.06); 
+  }
+  .border-ghost { 
+    border: 1px solid rgba(190, 202, 185, 0.15); 
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(3deg); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
